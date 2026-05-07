@@ -7,9 +7,13 @@
 # General application configuration
 import Config
 
+config :spark, formatter: ["Ash.Resource": [section_order: [:postgres]]]
+config :ash, known_types: [AshPostgres.Timestamptz, AshPostgres.TimestamptzUsec]
+
 config :tunez,
   ecto_repos: [Tunez.Repo],
-  generators: [timestamp_type: :utc_datetime]
+  generators: [timestamp_type: :utc_datetime],
+  ash_domains: [Tunez.Music]
 
 # Configures the endpoint
 config :tunez, TunezWeb.Endpoint,
